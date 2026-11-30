@@ -1,0 +1,44 @@
+{
+  "task": "regression",
+  "algorithm": "ExtraTreesRegressor (log-price target)",
+  "n_estimators": 100,
+  "target": "MSRP in USD",
+  "trained_on_rows": 9843,
+  "features": [
+    "year",
+    "engine_hp",
+    "cylinders",
+    "doors",
+    "hwy_mpg",
+    "city_mpg",
+    "make",
+    "model",
+    "fuel_type",
+    "transmission",
+    "drive",
+    "size",
+    "style",
+    "mkt_Crossover",
+    "mkt_Diesel",
+    "mkt_Exotic",
+    "mkt_Factory_Tuner",
+    "mkt_Flex_Fuel",
+    "mkt_Hatchback",
+    "mkt_High_Performance",
+    "mkt_Hybrid",
+    "mkt_Luxury",
+    "mkt_Performance"
+  ],
+  "metrics_test": {
+    "r2": 0.9897,
+    "mae_usd": 2732.0,
+    "median_ape_pct": 4.74,
+    "range_coverage_10_90_validation": 0.783
+  },
+  "interval": {
+    "log_ratio_low": -0.08984222112443696,
+    "log_ratio_high": 0.1056364603337054
+  },
+  "sklearn_version": "1.9.1",
+  "trained_on": "2026-11-30"
+}

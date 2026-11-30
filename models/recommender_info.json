@@ -1,0 +1,34 @@
+{
+  "task": "classification (car recommendation)",
+  "algorithm": "RandomForestClassifier",
+  "n_estimators": 50,
+  "hyper_parameters": {
+    "max_depth": 20,
+    "min_samples_split": 6,
+    "min_samples_leaf": 2,
+    "max_features": 0.7
+  },
+  "n_car_classes": 358,
+  "min_rows_per_car": 10,
+  "trained_on_rows": 8067,
+  "features": [
+    "msrp",
+    "year",
+    "doors",
+    "cylinders",
+    "engine_hp",
+    "fuel_type",
+    "transmission",
+    "drive",
+    "size",
+    "style"
+  ],
+  "metrics_test": {
+    "top1_accuracy": 0.8476,
+    "top3_accuracy": 0.9919,
+    "top5_accuracy": 0.9981,
+    "train_accuracy": 0.949
+  },
+  "sklearn_version": "1.9.1",
+  "trained_on": "2026-11-30"
+}
