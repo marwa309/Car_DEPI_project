@@ -1,5 +1,5 @@
 """
-CarWise - Streamlit app
+Smart Cars - Streamlit app
 =======================
 Two tools in one page:
   1) Find my car     -> classification model (RandomForestClassifier)
@@ -21,52 +21,380 @@ from src.inference import (
 # --------------------------------------------------------------------------
 # Page setup + calm colour palette
 # --------------------------------------------------------------------------
-st.set_page_config(page_title="CarWise - find your car, know its price",
-                   page_icon="🚗", layout="wide")
 
-DEEP = "#354F52"      # dark sage (titles)
-SAGE = "#52796F"      # main colour
-SOFT = "#84A98C"      # light sage
-MINT = "#CAD2C5"      # very light sage
-SAND = "#E9C46A"      # warm accent
-CLAY = "#E76F51"      # rarely used accent
+st.set_page_config(
+    page_title="Smart Cars - Find Your Car, Know Its Price",
+    layout="wide"
+)
+
+# Color Palette
+BLACK = "#050505"
+DARK = "#111111"
+CARD = "#191919"
+GOLD = "#FFD700"
+GOLD_LIGHT = "#FFE866"
+GREEN = "#00E676"
+GREEN_DARK = "#00C853"
+RED = "#FF1744"
+WHITE = "#FFFFFF"
+GRAY = "#BDBDBD"
+
+# Backward-compatible color names used by the charts below
+SAGE = GREEN
+SAND = GOLD
+CLAY = RED
 
 st.markdown(f"""
 <style>
-  .block-container {{ padding-top: 2rem; max-width: 1150px; }}
-  .hero {{
-      background: linear-gradient(120deg, {SAGE} 0%, {SOFT} 100%);
-      border-radius: 22px; padding: 28px 34px; color: white; margin-bottom: 18px;
-      box-shadow: 0 6px 18px rgba(53,79,82,.18);
-  }}
-  .hero h1 {{ margin: 0; font-size: 2.1rem; color: white; }}
-  .hero p  {{ margin: 6px 0 0 0; font-size: 1.05rem; opacity: .95; }}
-  div[data-testid="stForm"] {{
-      background: white; border: 1px solid {MINT}; border-radius: 18px; padding: 18px 20px;
-  }}
-  .rank {{
-      width: 42px; height: 42px; border-radius: 50%; background: {SAGE}; color: white;
-      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem;
-  }}
-  .car-title {{ font-size: 1.25rem; font-weight: 700; color: {DEEP}; margin: 0; }}
-  .chip {{
-      display: inline-block; background: {MINT}; color: {DEEP}; border-radius: 999px;
-      padding: 2px 11px; font-size: .78rem; margin: 4px 6px 0 0;
-  }}
-  .price-card {{
-      background: white; border: 1px solid {MINT}; border-left: 8px solid {SAGE};
-      border-radius: 18px; padding: 22px 26px; box-shadow: 0 4px 14px rgba(53,79,82,.08);
-  }}
-  .price-label {{ color: {SAGE}; font-weight: 600; letter-spacing: .04em; font-size: .85rem; }}
-  .price-big {{ font-size: 2.8rem; font-weight: 800; color: {DEEP}; line-height: 1.1; }}
-  .range-wrap {{ position: relative; height: 12px; background: {MINT}; border-radius: 99px; margin: 22px 0 6px 0; }}
-  .range-fill {{ position: absolute; height: 12px; background: {SOFT}; border-radius: 99px; }}
-  .range-dot  {{ position: absolute; top: -4px; width: 20px; height: 20px; background: {SAGE};
-                 border: 3px solid white; border-radius: 50%; box-shadow: 0 1px 5px rgba(0,0,0,.25); }}
-  .muted {{ color: #6b7b7f; font-size: .88rem; }}
-  .note  {{ background: #FBF3DC; border-radius: 12px; padding: 10px 14px; color: #6d5a1f; font-size: .88rem; }}
+/* App background and main header */
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {{
+    background-color: {BLACK} !important;
+    color: {WHITE} !important;
+}}
+
+header[data-testid="stHeader"],
+.stAppHeader {{
+    background-color: {BLACK} !important;
+}}
+
+/* Sidebar: target the actual sidebar surface and its inner containers */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div,
+[data-testid="stSidebarContent"] {{
+    background-color: {DARK} !important;
+}}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] div {{
+    color: {WHITE};
+}}
+
+/* Main content spacing */
+.block-container {{
+    padding-top: 2rem;
+    max-width: 1200px;
+}}
+
+/* Hero banner */
+.hero {{
+    background: linear-gradient(120deg, #101010 0%, #292000 100%);
+    border: 1px solid {GOLD};
+    border-radius: 22px;
+    padding: 30px 36px;
+    color: {WHITE};
+    margin-bottom: 22px;
+    box-shadow: 0 0 22px rgba(255, 215, 0, 0.12);
+}}
+.hero h1 {{
+    margin: 0;
+    font-size: 2.3rem;
+    color: {GOLD} !important;
+}}
+.hero p {{
+    margin: 8px 0 0 0;
+    font-size: 1.05rem;
+    color: {WHITE} !important;
+}}
+
+/* General headings and text */
+h1, h2, h3, h4, h5, h6 {{
+    color: {GOLD} !important;
+}}
+p, label, [data-testid="stCaptionContainer"] {{
+    color: {WHITE};
+}}
+
+/* Forms and result cards */
+div[data-testid="stForm"],
+div[data-testid="stVerticalBlockBorderWrapper"] {{
+    background-color: {CARD} !important;
+    border: 1px solid #3A3A3A;
+    border-radius: 16px;
+}}
+
+/* Input labels */
+.stTextInput label,
+.stNumberInput label,
+.stSelectbox label,
+.stMultiSelect label,
+.stSlider label,
+.stRadio label {{
+    color: {GOLD} !important;
+    font-weight: 600;
+}}
+
+/* Text, number and other editable fields */
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input,
+.stTimeInput input,
+.stTextArea textarea,
+[data-baseweb="input"] > div {{
+    background: #202020 !important;
+    background-color: #202020 !important;
+    color: {WHITE} !important;
+    border: 1px solid #8A7428 !important;
+    border-radius: 9px !important;
+    -webkit-text-fill-color: {WHITE} !important;
+}}
+
+/* Number input +/- controls */
+.stNumberInput button {{
+    background-color: #252525 !important;
+    color: {GREEN} !important;
+    border-color: #8A7428 !important;
+}}
+
+/* Sliders */
+[data-testid="stSlider"] [data-baseweb="slider"] [role="slider"] {{
+    background-color: {GREEN} !important;
+    border: 2px solid {GOLD} !important;
+    box-shadow: 0 0 8px rgba(0, 230, 118, 0.35) !important;
+}}
+[data-testid="stSlider"] [data-baseweb="slider"] > div > div {{
+    background-color: {GREEN} !important;
+}}
+[data-testid="stSlider"] [data-baseweb="slider"] div {{
+    color: {WHITE};
+}}
+
+/* Radio buttons and checkboxes: dark unselected circles, green selected state */
+[data-testid="stRadio"] label,
+[data-testid="stCheckbox"] label {{
+    color: {WHITE} !important;
+}}
+[data-testid="stRadio"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stCheckbox"] [data-testid="stMarkdownContainer"] p {{
+    color: {WHITE} !important;
+}}
+[data-testid="stRadio"] div[role="radio"] > div:first-child,
+[data-testid="stCheckbox"] div[role="checkbox"] > div:first-child {{
+    background-color: #202020 !important;
+    border: 2px solid {GOLD} !important;
+}}
+[data-testid="stRadio"] div[role="radio"][aria-checked="true"] > div:first-child,
+[data-testid="stCheckbox"] div[role="checkbox"][aria-checked="true"] > div:first-child {{
+    background-color: {GREEN} !important;
+    border-color: {GREEN} !important;
+}}
+
+/* Selected multiselect tags */
+[data-baseweb="tag"] {{
+    background-color: #26351D !important;
+    color: {GOLD} !important;
+    border: 1px solid {GREEN} !important;
+}}
+
+/* Buttons */
+.stButton > button,
+.stFormSubmitButton > button {{
+    background: {GREEN} !important;
+    color: {BLACK} !important;
+    border: 1px solid {GREEN} !important;
+    border-radius: 10px;
+    font-weight: 800;
+    transition: 0.2s ease;
+}}
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {{
+    background: {GOLD} !important;
+    border-color: {GOLD} !important;
+    color: {BLACK} !important;
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.35);
+}}
+
+/* Tabs */
+button[data-baseweb="tab"] {{
+    color: {WHITE} !important;
+}}
+button[data-baseweb="tab"][aria-selected="true"] {{
+    color: {GOLD} !important;
+    border-bottom-color: {GOLD} !important;
+}}
+
+/* Ranking number and car title */
+.rank {{
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: {GOLD};
+    color: {BLACK};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+}}
+.car-title {{
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: {GOLD};
+    margin: 0;
+}}
+.chip {{
+    display: inline-block;
+    background: #14251B;
+    color: {GREEN};
+    border: 1px solid {GREEN};
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: .78rem;
+    margin: 4px 6px 0 0;
+}}
+
+/* Price estimator card */
+.price-card {{
+    background: linear-gradient(135deg, #191919, #242000);
+    border: 1px solid {GOLD};
+    border-left: 7px solid {GREEN};
+    border-radius: 18px;
+    padding: 24px 28px;
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.10);
+}}
+.price-label {{
+    color: {GREEN};
+    font-weight: 700;
+    letter-spacing: .04em;
+    font-size: .9rem;
+}}
+.price-big {{
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: {GOLD};
+    line-height: 1.2;
+}}
+.range-wrap {{
+    position: relative;
+    height: 12px;
+    background: #444444;
+    border-radius: 99px;
+    margin: 22px 0 6px 0;
+}}
+.range-fill {{
+    position: absolute;
+    height: 12px;
+    background: linear-gradient(90deg, {GREEN}, {GOLD});
+    border-radius: 99px;
+}}
+.range-dot {{
+    position: absolute;
+    top: -4px;
+    width: 20px;
+    height: 20px;
+    background: {RED};
+    border: 3px solid {WHITE};
+    border-radius: 50%;
+}}
+.muted {{
+    color: {GRAY};
+    font-size: .88rem;
+}}
+.note {{
+    background: #241B00;
+    border: 1px solid {GOLD};
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: {GOLD_LIGHT};
+    font-size: .9rem;
+}}
+
+/* Alerts and progress */
+div[data-testid="stAlert"] {{
+    background-color: {CARD};
+    border-radius: 12px;
+}}
+div[data-testid="stProgressBar"] > div > div > div {{
+    background-color: {GREEN};
+}}
+
+/* Altair chart outer container */
+[data-testid="stVegaLiteChart"],
+[data-testid="stArrowVegaLiteChart"] {{
+    background-color: {CARD} !important;
+    border: 1px solid #3A3A3A;
+    border-radius: 12px;
+    padding: 8px;
+}}
+
+/* ===== Dark selects / multiselect (final override) ===== */
+[data-baseweb="select"],
+[data-baseweb="select"] > div,
+[data-baseweb="select"] > div > div,
+[data-baseweb="select"] div[value],
+div[data-testid="stSelectbox"] > div > div,
+div[data-testid="stMultiSelect"] > div > div {{
+    background: #202020 !important;
+    background-color: #202020 !important;
+    color: #FFFFFF !important;
+}}
+
+[data-baseweb="select"] > div {{
+    border: 1px solid #FFD700 !important;
+    border-radius: 9px !important;
+}}
+
+/* Selected text + placeholder ("Choose options") */
+[data-baseweb="select"] *,
+[data-baseweb="select"] input,
+[data-baseweb="select"] input::placeholder {{
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+}}
+
+/* Arrows */
+[data-baseweb="select"] svg {{
+    fill: #00E676 !important;
+    color: #00E676 !important;
+}}
+
+/* The dropdown list itself */
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+div[data-baseweb="menu"],
+ul[role="listbox"] {{
+    background-color: #191919 !important;
+    border: 1px solid #FFD700 !important;
+}}
+li[role="option"],
+div[data-baseweb="menu"] li {{
+    background-color: #191919 !important;
+    color: #FFFFFF !important;
+}}
+li[role="option"]:hover,
+li[role="option"][aria-selected="true"] {{
+    background-color: #333000 !important;
+    color: #FFD700 !important;
+}}
+
 </style>
 """, unsafe_allow_html=True)
+
+
+def show_chart(chart):
+    """Render an Altair chart with the Smart Cars dark theme."""
+    chart = chart.configure(
+        background=CARD,
+        view=alt.ViewConfig(stroke=None),
+        axis=alt.AxisConfig(
+            labelColor=WHITE,
+            titleColor=GOLD,
+            gridColor="#383838",
+            domainColor="#777777",
+            tickColor="#777777",
+        ),
+        legend=alt.LegendConfig(
+            labelColor=WHITE,
+            titleColor=GOLD,
+        ),
+        title=alt.TitleConfig(color=GOLD),
+    )
+    st.altair_chart(chart, use_container_width=True)
+
 
 
 # --------------------------------------------------------------------------
@@ -124,7 +452,7 @@ YEAR_MIN, YEAR_MAX = int(df["year"].min()), int(df["year"].max())
 # Sidebar
 # --------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("### 🚗 CarWise")
+    st.markdown("### 🚗 Smart Cars")
     st.caption("Two small AI models, one friendly page.")
     st.markdown("**How to use it**")
     st.markdown("1. **Find my car** - describe the car you want, get 5 matches.\n"
@@ -145,7 +473,7 @@ with st.sidebar:
 # --------------------------------------------------------------------------
 st.markdown("""
 <div class="hero">
-  <h1>🚗 CarWise</h1>
+  <h1>🚗 Smart Cars </h1>
   <p>Describe the car you have in mind. We suggest cars that fit - and tell you what it should cost.</p>
 </div>
 """, unsafe_allow_html=True)
@@ -225,7 +553,7 @@ with tab_rec:
                          y=alt.Y("car:N", sort="-x", title=None),
                          tooltip=["car", alt.Tooltip("match:Q", format=".1%")])
                  .properties(height=36 * len(table) + 30))
-        st.altair_chart(chart)
+        show_chart(chart)
         st.caption("Match score = the share of the model's decision trees that vote for that car. "
                    "Read it as a ranking, not as an exact probability. Cars on the list are ordered from best to weaker match.")
 
@@ -339,21 +667,21 @@ with tab_insights:
     left, right = st.columns(2)
     top = (df.groupby("make")["msrp"].median().sort_values(ascending=False).head(15).reset_index())
     left.markdown("**Most expensive brands (median price)**")
-    left.altair_chart(
+    show_chart(
         alt.Chart(top).mark_bar(color=SAGE, cornerRadiusEnd=5)
         .encode(x=alt.X("msrp:Q", title="median MSRP (USD)"), y=alt.Y("make:N", sort="-x", title=None),
                 tooltip=["make", alt.Tooltip("msrp:Q", format=",.0f")]).properties(height=380))
 
     by_year = df.groupby("year")["msrp"].median().reset_index()
     right.markdown("**Median price by model year**")
-    right.altair_chart(
+    show_chart(
         alt.Chart(by_year).mark_line(color=SAGE, point=alt.OverlayMarkDef(color=SAGE), strokeWidth=3)
         .encode(x=alt.X("year:O", title="model year"), y=alt.Y("msrp:Q", title="median MSRP (USD)"),
                 tooltip=["year", alt.Tooltip("msrp:Q", format=",.0f")]).properties(height=380))
 
     st.markdown("**Price vs engine power** (log price axis)")
     sample = df.sample(min(len(df), 3000), random_state=1)
-    st.altair_chart(
+    show_chart(
         alt.Chart(sample).mark_circle(opacity=0.55, size=38)
         .encode(x=alt.X("engine_hp:Q", title="engine power (HP)"),
                 y=alt.Y("msrp:Q", scale=alt.Scale(type="log"), title="MSRP (USD, log scale)"),
