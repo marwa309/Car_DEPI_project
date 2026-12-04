@@ -24,7 +24,8 @@ from src.inference import (
 
 st.set_page_config(
     page_title="Smart Cars - Find Your Car, Know Its Price",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="collapsed"
 )
 
 # Color Palette
@@ -371,6 +372,13 @@ li[role="option"][aria-selected="true"] {{
     color: #FFD700 !important;
 }}
 
+/* Hide the sidebar completely */
+[data-testid="stSidebar"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"] {{
+    display: none !important;
+}}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -447,26 +455,6 @@ OPT = {
 }
 YEAR_MIN, YEAR_MAX = int(df["year"].min()), int(df["year"].max())
 
-
-# --------------------------------------------------------------------------
-# Sidebar
-# --------------------------------------------------------------------------
-with st.sidebar:
-    st.markdown("### 🚗 Smart Cars")
-    st.caption("Two small AI models, one friendly page.")
-    st.markdown("**How to use it**")
-    st.markdown("1. **Find my car** - describe the car you want, get 5 matches.\n"
-                "2. **Price estimator** - describe a car, get a fair price.\n"
-                "3. **Insights** - explore the data behind the models.")
-    st.divider()
-    st.markdown("**Model quality** (on unseen cars)")
-    st.metric("Right car in top-5 suggestions",
-              f"{rec_info['metrics_test']['top5_accuracy']:.1%}")
-    st.metric("Typical price error",
-              f"{price_info['metrics_test']['median_ape_pct']:.1f}%")
-    st.divider()
-    st.caption(f"Data: {len(df):,} US-market cars, model years {YEAR_MIN}-{YEAR_MAX}. "
-               "Prices are **MSRP in USD** (list price of a new car).")
 
 # --------------------------------------------------------------------------
 # Header
