@@ -1,6 +1,14 @@
+# Calm sage-green theme for the CarWise app
 [theme]
-base = "dark"
-backgroundColor = "#050505"
-secondaryBackgroundColor = "#f3d74a"
-textColor = "#FFFFFF"
-primaryColor = "#00E676"
+base = "light"
+primaryColor = "#52796F"
+backgroundColor = "#F7F5EF"
+secondaryBackgroundColor = "#E8EFEA"
+textColor = "#2F3E46"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
