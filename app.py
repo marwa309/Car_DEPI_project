@@ -1,5 +1,5 @@
 """
-CarWise - Streamlit app
+Smart Cars - Streamlit app
 =======================
 Two tools in one page:
   1) Find my car     -> classification model (RandomForestClassifier)
@@ -21,7 +21,7 @@ from src.inference import (
 # --------------------------------------------------------------------------
 # Page setup + calm colour palette
 # --------------------------------------------------------------------------
-st.set_page_config(page_title="CarWise - find your car, know its price",
+st.set_page_config(page_title="Smart Cars - find your car, know its price",
                    page_icon="🚗", layout="wide")
 
 DEEP = "#354F52"      # dark sage (titles)
@@ -124,7 +124,7 @@ YEAR_MIN, YEAR_MAX = int(df["year"].min()), int(df["year"].max())
 # Sidebar
 # --------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("### 🚗 CarWise")
+    st.markdown("### 🚗 Smart Cars")
     st.caption("Two small AI models, one friendly page.")
     st.markdown("**How to use it**")
     st.markdown("1. **Find my car** - describe the car you want, get 5 matches.\n"
@@ -145,7 +145,7 @@ with st.sidebar:
 # --------------------------------------------------------------------------
 st.markdown("""
 <div class="hero">
-  <h1>🚗 CarWise</h1>
+  <h1>🚗 Smart Cars</h1>
   <p>Describe the car you have in mind. We suggest cars that fit - and tell you what it should cost.</p>
 </div>
 """, unsafe_allow_html=True)
