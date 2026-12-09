@@ -1,4 +1,4 @@
-# 🚗 CarWise — Car Recommender + Price Estimator
+# 🚗 Smart Cars — Car Recommender + Price Estimator
 
 A small, deployable ML project built on the *Car Features and MSRP* dataset (US market, model years 1994-2017 after cleaning).
 
